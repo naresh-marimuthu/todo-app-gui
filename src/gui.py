@@ -27,21 +27,29 @@ while True:
             utils.write_todos(content)
             window["todos"].update(values = content)
         case "Edit":
-            edit_todo = values["todos"][0]
-            new_todo = values["todo"]
-            content = utils.get_todos()
-            index = content.index(edit_todo)
-            content[index] = new_todo
-            utils.write_todos(content)
-            window["todos"].update(values = content)
+            try:
+                edit_todo = values["todos"][0]
+                new_todo = values["todo"]
+                content = utils.get_todos()
+                index = content.index(edit_todo)
+                content[index] = new_todo
+                utils.write_todos(content)
+                window["todos"].update(values = content)
+            except IndexError:
+                sg.popup("Please select todo item to edit")
         case "todos":
             window["todo"].update(value = values["todos"][0])
         case "Complete":
-            content = utils.get_todos()
-            content.remove(values['todo'])
-            utils.write_todos(content)
-            window["todos"].update(values = content)
-            window["todo"].update(value = "")
+            try:
+                content = utils.get_todos()
+                content.remove(values['todo'])
+                utils.write_todos(content)
+                window["todos"].update(values = content)
+                window["todo"].update(value = "")
+            except IndexError:
+                sg.popup("Please select todo item to complete")
+            except Exception:
+                sg.popup("Please select todo item to complete")
         case sg.WIN_CLOSED:
             break
 
